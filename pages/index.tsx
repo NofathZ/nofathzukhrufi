@@ -1,181 +1,233 @@
 import type { NextPage } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Layout from "../components/Layout/index";
-import styles from "../styles/bento.module.scss";
-import { projects } from "../data/projects";
+import Layout from "../components/Layout";
+import styles from "../styles/home.module.scss";
+import { projects, projectNumber, typeLabel } from "../data/projects";
+import { profile, experiences, focusAreas, skills } from "../data/profile";
+
+const numbered = projects.map((project, index) => ({
+  project,
+  number: projectNumber(index),
+}));
+const featured = numbered.filter(({ project }) => project.featured);
+const others = numbered.filter(({ project }) => !project.featured);
 
 const Home: NextPage = () => {
-  const experiences = [
-    {
-      company: "SMBC Indonesia (Jenius Digital Banking)",
-      role: "Digital Banking Solution Developer",
-      duration: "Nov 2023 - Present",
-      desc: "Fullstack Developer at SMBC Indonesia (Jenius), developing and optimizing digital banking services using microservices architecture, with expertise in system performance, security, and high-availability financial systems.",
-    },
-    {
-      company: "DANA Indonesia",
-      role: "Frontend Engineer Intern",
-      duration: "Dec 2022 - Aug 2023",
-      desc: "Frontend Engineer Intern at DANA Indonesia, contributing to secure wallet infrastructure and DANA Protection features using Vue.js, ensuring reliable and seamless user and admin experiences.",
-    },
-    {
-      company: "Pahamify",
-      role: "Frontend Engineer Intern",
-      duration: "Feb - July 2022",
-      desc: "Frontend Engineer Intern at Pahamify, enhancing web platform performance using Vue.js and contributing to engineering strategy, including Vue 3 migration and repository architecture decisions.",
-    },
-    {
-      company: "AutomateAll",
-      role: "Frontend Engineer Intern",
-      duration: "Sep - Nov 2021",
-      desc: "Frontend Engineer Intern at AutomateAll, developing high-performance web applications using Next.js, with a focus on UI/UX implementation and agile delivery.",
-    },
-  ];
-
-  const projectCardConfigs = [
-    { size: styles.boxTall, variant: styles.bgBlue },
-    { size: "", variant: styles.bgYellow },
-    { size: "", variant: styles.bgPurple },
-    { size: "", variant: styles.bgPink },
-  ];
-
   return (
-    <Layout>
-      <div className={styles.bentoContainer}>
-        {/* Profile Section */}
-        <div className={`${styles.bentoBox} ${styles.boxLarge}`}>
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <span className={styles.tag}>Profile</span>
-            <i className="bi bi-person-fill text-primary"></i>
-          </div>
-          <div className={styles.profileInfo}>
-            <div className={styles.avatar}>N</div>
-            <div className={styles.details}>
-              <h1>Nofath Zukhrufi Haideal</h1>
-              <p>Fullstack Software Engineer</p>
-            </div>
-          </div>
-          <p className={styles.projectDesc}>
-            Software Engineer with 3+ years of experience building scalable fintech and digital banking applications across frontend and backend systems. Specialized in React Native, Node.js, Redis, and microservices architecture with supporting DevOps expertise. Strong focus on security, performance, and distributed system reliability.
-          </p>
-          <div className={`mt-auto pt-4 ${styles.tagsContainer}`}>
-            <span className={styles.tag}>ReactJS</span>
-            <span className={styles.tag}>React Native</span>
-            <span className={styles.tag}>NestJS</span>
-            <span className={styles.tag}>NodeJS</span>
-            <span className={styles.tag}>Kubernetes</span>
-            <span className={styles.tag}>OpenShift</span>
-          </div>
+    <Layout
+      title={`${profile.name} | Fullstack Software Engineer`}
+      description={profile.intro}
+    >
+      <section className={`${styles.wrap} ${styles.hero}`}>
+        <div className={styles.badge}>
+          <span className={styles.badgeDot} aria-hidden="true" />
+          {profile.status}
         </div>
+        <h1 className={styles.h1}>
+          {profile.headline.replace(/\.$/, "")}
+          <span className={styles.accent}>.</span>
+        </h1>
+        <p className={styles.lead}>
+          {profile.name}. {profile.intro}
+        </p>
+        <div className={styles.actions}>
+          <a href="#work" className={`${styles.btn} ${styles.btnPrimary}`}>
+            See selected work <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href={profile.socials[0].href}
+            target="_blank"
+            rel="noreferrer"
+            className={`${styles.btn} ${styles.btnGhost}`}
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
 
-        {/* Experience Section */}
-        <div
-          className={`${styles.bentoBox} ${styles.boxLarge} ${styles.bgGray}`}
-        >
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <span className={styles.tag}>Experience</span>
-            <i className="bi bi-briefcase-fill text-primary"></i>
+      <section id="work" className={styles.work}>
+        <div className={`${styles.wrap} ${styles.workInner}`}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.h2}>Selected work</h2>
+            <span className={styles.count}>
+              01 — {projectNumber(featured.length - 1)}
+            </span>
           </div>
-          <div className={styles.experienceList}>
-            {experiences.map((exp, idx) => (
-              <div key={idx} className={styles.experienceItem}>
-                <div className={styles.expHeader}>
-                  <h4 className={styles.company}>{exp.company}</h4>
-                  <span className={styles.duration}>{exp.duration}</span>
+
+          {featured.map(({ project, number }) => (
+            <article key={project.slug} className={styles.project}>
+              <div className={styles.visual}>
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    sizes="(max-width: 960px) 100vw, 560px"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <div className={styles.tile} aria-hidden="true">
+                    <span className={`${styles.eyebrow} ${styles.mono}`}>
+                      {typeLabel(project)}
+                    </span>
+                    <span className={styles.tileNumber}>
+                      {number}
+                      <span className={styles.accent}>.</span>
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className={styles.projectBody}>
+                <div className={styles.projectMeta}>
+                  <span className={styles.num}>{number}</span>
+                  <span className={styles.kind}>{typeLabel(project)}</span>
                 </div>
-                <div className={styles.role}>{exp.role}</div>
-                <p className={styles.expDesc}>{exp.desc}</p>
+                <h3 className={styles.h3}>{project.title}</h3>
+                <p className={styles.projectText}>{project.summary}</p>
+                <ul className={styles.tags} aria-label="Technologies">
+                  {project.technologies.slice(0, 6).map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+                <div className={styles.links}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className={styles.textLink}
+                  >
+                    Read the case study →
+                  </Link>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.textLink}
+                    >
+                      Visit live ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+
+          {others.length > 0 && (
+            <div>
+              <div className={`${styles.eyebrow} ${styles.listHead}`}>
+                Also built
+              </div>
+              {others.map(({ project, number }) => (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className={styles.row}
+                >
+                  <span className={styles.rowNum}>{number}</span>
+                  <span className={styles.rowTitle}>{project.title}</span>
+                  <span className={styles.rowSummary}>{project.summary}</span>
+                  <span className={styles.rowStack}>
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="experience" className={styles.experience}>
+        <div className={`${styles.wrap} ${styles.experienceInner}`}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.h2}>Experience</h2>
+            <span className={styles.count}>2021 — now</span>
+          </div>
+          <div className={styles.jobs}>
+            {experiences.map((job) => (
+              <div key={job.company} className={styles.job}>
+                <div className={styles.period}>{job.period}</div>
+                <div className={styles.jobBody}>
+                  <div className={styles.company}>
+                    {job.company}
+                    {job.detail && <span> ({job.detail})</span>}
+                  </div>
+                  <div className={styles.role}>{job.role}</div>
+                  <p className={styles.jobDesc}>{job.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Social Grid */}
-        <div className={styles.bentoBox}>
-          <div className={styles.socialGrid}>
-            <a
-              href="https://github.com/NofathZ"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.socialItem}
-            >
-              <i className="bi bi-github"></i>
-            </a>
-            <a
-              href="https://linkedin.com/in/nofathzukhrufihaideal"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.socialItem}
-            >
-              <i className="bi bi-linkedin"></i>
-            </a>
-            <a
-              href="https://instagram.com/nofath.zukhrufi"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.socialItem}
-            >
-              <i className="bi bi-instagram"></i>
-            </a>
-            <a href="mailto:nofath86@gmail.com" className={styles.socialItem}>
-              <i className="bi bi-envelope"></i>
-            </a>
-          </div>
-        </div>
-
-        {/* Location Box */}
-        <div className={styles.bentoBox}>
-          <div className="d-flex flex-column h-100 justify-content-between">
-            <span className={styles.tag}>Location</span>
-            <div>
-              <p className="m-0" style={{ fontSize: "24px" }}>
-                🇮🇩
-              </p>
-              <h3 className={styles.projectTitle}>Indonesia</h3>
-            </div>
-          </div>
-        </div>
-
-        {/* About/CTA */}
-        <div className={`${styles.bentoBox} ${styles.boxMedium}`}>
-          <div className="d-flex flex-column h-100">
-            <div className="d-flex justify-content-between align-items-center">
-              <span className={styles.tag}>Status</span>
-              <i className="bi bi-lightning-charge-fill text-warning"></i>
-            </div>
-            <h3 className={styles.projectTitle + " mt-2"}>
-              Open for new adventures
-            </h3>
-            <p className={styles.projectDesc}>
-              Available for freelance and full-time opportunities. Let&apos;s
-              build something great together.
+      <section id="about">
+        <div className={`${styles.wrap} ${styles.aboutInner}`}>
+          <div className={styles.aboutTop}>
+            <h2 className={styles.h2}>About</h2>
+            <p className={styles.aboutText}>
+              I work across the whole stack, from the mobile screen a customer
+              taps to the services and clusters behind it. Most of my time goes
+              to banking software, where a slow or broken release is never
+              small.
             </p>
           </div>
+          <div className={styles.focus}>
+            {focusAreas.map((area, index) => (
+              <div key={area.title} className={styles.focusItem}>
+                <span className={styles.focusNum}>
+                  {projectNumber(index)}
+                </span>
+                <h3 className={styles.focusTitle}>{area.title}</h3>
+                <p className={styles.focusDesc}>{area.desc}</p>
+              </div>
+            ))}
+          </div>
+          <ul className={styles.skills} aria-label="Skills">
+            {skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        {/* Projects */}
-        {projects.map((project, idx) => (
-          <Link
-            key={idx}
-            href={`/projects/${project.slug}`}
-            className={`${styles.bentoBox} ${projectCardConfigs[idx]?.size} ${projectCardConfigs[idx]?.variant}`}
-          >
-            <div className="d-flex justify-content-between align-items-start">
-              <span className={styles.tag}>{project.type}</span>
-              <div className={styles.iconLink}>
-                <i className="bi bi-arrow-up-right"></i>
-              </div>
-            </div>
-
-            <div className="mt-auto">
-              <div className={styles.projectIcon}>
-                <i className={`bi ${project.icon}`}></i>
-              </div>
-              <h3 className={styles.projectTitle}>{project.title}</h3>
-            </div>
-          </Link>
-        ))}
+      <div className={styles.marquee} aria-hidden="true">
+        <div className={styles.track}>
+          {[0, 1].map((copy) => (
+            <span key={copy}>
+              Let&apos;s build something reliable ✺ Have a project in mind? ✺
+              Let&apos;s build something reliable ✺ Have a project in mind? ✺
+            </span>
+          ))}
+        </div>
       </div>
+
+      <section id="contact">
+        <div className={`${styles.wrap} ${styles.contactInner}`}>
+          <span className={styles.eyebrow}>Contact</span>
+          <h2 className={styles.contactTitle}>
+            Have a project
+            <br />
+            in mind?
+          </h2>
+          <a href={`mailto:${profile.email}`} className={styles.mail}>
+            {profile.email} ↗
+          </a>
+          <div className={styles.socials}>
+            {profile.socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.social}
+              >
+                {social.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 };

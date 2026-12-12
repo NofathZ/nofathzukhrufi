@@ -1,8 +1,11 @@
 import "../styles/globals.scss";
-import "bootstrap/dist/css/bootstrap.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -10,7 +13,10 @@ function MyApp({ Component, pageProps }: AppProps) {
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Component {...pageProps} />
+      {/* The font variables are defined on this wrapper, so the page content has to sit inside it. */}
+      <div className={`shell ${body.variable} ${display.variable} ${mono.variable}`}>
+        <Component {...pageProps} />
+      </div>
     </>
   );
 }
