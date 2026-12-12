@@ -5,10 +5,13 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
+pnpm install
+pnpm dev
 ```
+
+Checks (also run in CI): `pnpm clean:cache`, then `pnpm lint`, `pnpm typecheck` and `pnpm build`.
+
+Rules for AI coding agents working in this repo: [`CLAUDE.md`](CLAUDE.md).
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
