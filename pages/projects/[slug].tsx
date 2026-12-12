@@ -1,131 +1,174 @@
 import type { NextPage, GetStaticProps, GetStaticPaths } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Layout from "../../components/Layout/index";
-import { projects } from "../../data/projects";
+import Layout from "../../components/Layout";
 import styles from "../../styles/project-detail.module.scss";
+import {
+  projects,
+  projectNumber,
+  shortRole,
+  typeLabel,
+  type Project,
+} from "../../data/projects";
+import { profile } from "../../data/profile";
 
 interface ProjectDetailProps {
-  project: typeof projects[0];
+  project: Project;
+  number: string;
+  next: { slug: string; title: string; number: string };
 }
 
-const ProjectDetail: NextPage<ProjectDetailProps> = ({ project }) => {
-  if (!project) {
-    return (
-      <Layout>
-        <div className={styles.container}>
-          <div className={styles.notFound}>
-            <h1>Project not found</h1>
-            <Link href="/">Back to home</Link>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
+const ProjectDetail: NextPage<ProjectDetailProps> = ({ project, number, next }) => {
+  const roleDetail = project.role.split(" - ").slice(1).join(" - ") || project.role;
+  const chapters = [
+    { title: "The problem", body: <p>{project.problem}</p> },
+    { title: "My role", body: <p>{roleDetail}</p> },
+    {
+      title: "Built with",
+      body: (
+        <ul className={styles.tags}>
+          {project.technologies.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+      ),
+    },
+    { title: "The solution", body: <p>{project.solution}</p> },
+    {
+      title: "Result & impact",
+      body: (
+        <>
+          <p>{project.result}</p>
+          <p>{project.impact}</p>
+        </>
+      ),
+    },
+  ];
 
   return (
-    <Layout>
-      <div className={styles.container}>
-        <Link href="/" className={styles.backLink}>
-          <i className="bi bi-arrow-left"></i> Back to home
+    <Layout
+      title={`${project.title} | ${profile.name}`}
+      description={project.summary}
+    >
+      <div className={styles.wrap}>
+        <Link href="/#work" className={styles.back}>
+          <span aria-hidden="true">←</span> All work
         </Link>
-
-        <div className={styles.projectHeader}>
-          <div className={styles.titleSection}>
-            <div className={styles.iconBadge}>
-              <i className={`bi ${project.icon}`}></i>
-            </div>
-            <div>
-              <h1>{project.title}</h1>
-              <p className={styles.type}>{project.type}</p>
-            </div>
-          </div>
-          <a href={project.link} target="_blank" rel="noreferrer" className={styles.visitBtn}>
-            <i className="bi bi-arrow-up-right"></i> Visit Project
-          </a>
-        </div>
-
-        <div className={styles.content}>
-          {/* Overview */}
-          <section className={styles.section}>
-            <h2>Overview</h2>
-            <p>{project.overview}</p>
-          </section>
-
-          {/* Problem/Challenge */}
-          <section className={styles.section}>
-            <h2>Problem & Challenge</h2>
-            <p>{project.problem}</p>
-          </section>
-
-          {/* Role/Contribution */}
-          <section className={styles.section}>
-            <h2>My Role & Contribution</h2>
-            <p>{project.role}</p>
-          </section>
-
-          {/* Technologies */}
-          <section className={styles.section}>
-            <h2>Technologies Used</h2>
-            <div className={styles.techStack}>
-              {project.technologies.map((tech) => (
-                <span key={tech} className={styles.techTag}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          {/* Solution/Process */}
-          <section className={styles.section}>
-            <h2>Solution & Process</h2>
-            <p>{project.solution}</p>
-          </section>
-
-          {/* Result/Impact */}
-          <section className={styles.section}>
-            <h2>Result & Impact</h2>
-            <p>{project.result}</p>
-            <div className={styles.impact}>
-              <h3>Key Impact</h3>
-              <p>{project.impact}</p>
-            </div>
-          </section>
-        </div>
-
-        {/* Navigation */}
-        <div className={styles.navigation}>
-          <Link href="/" className={styles.navLink}>
-            <i className="bi bi-arrow-left"></i> Back to Portfolio
-          </Link>
-        </div>
       </div>
+
+      <section className={`${styles.wrap} ${styles.titleBlock}`}>
+        <div className={styles.kicker}>
+          <span className={styles.num}>{number}</span>
+          <span className={styles.kind}>{typeLabel(project)}</span>
+        </div>
+        <h1 className={styles.title}>{project.title}</h1>
+        <p className={styles.lead}>{project.overview}</p>
+      </section>
+
+      <div className={styles.wrap}>
+        <dl className={styles.meta}>
+          <div className={styles.metaItem}>
+            <dt className={styles.eyebrow}>Role</dt>
+            <dd>{shortRole(project)}</dd>
+          </div>
+          <div className={styles.metaItem}>
+            <dt className={styles.eyebrow}>Type</dt>
+            <dd>{project.type}</dd>
+          </div>
+          <div className={styles.metaItem}>
+            <dt className={styles.eyebrow}>Live</dt>
+            <dd>
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.metaLink}
+                >
+                  {project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
+                </a>
+              ) : (
+                "Not public"
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <section className={`${styles.wrap} ${styles.hero}`}>
+        <div className={styles.heroPanel}>
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              fill
+              sizes="(max-width: 1200px) 100vw, 1136px"
+              style={{ objectFit: "cover" }}
+              priority
+            />
+          ) : (
+            <div className={styles.heroTile} aria-hidden="true">
+              <span className={styles.eyebrow}>{typeLabel(project)}</span>
+              <span className={styles.heroNumber}>
+                {number}
+                <span className={styles.accent}>.</span>
+              </span>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className={`${styles.wrap} ${styles.story}`}>
+        {chapters.map((chapter, index) => (
+          <div key={chapter.title} className={styles.chapter}>
+            <h2 className={styles.chapterTitle}>
+              <span className={styles.letter}>
+                {String.fromCharCode(65 + index)}
+              </span>
+              {chapter.title}
+            </h2>
+            <div className={styles.chapterBody}>{chapter.body}</div>
+          </div>
+        ))}
+      </section>
+
+      <Link href={`/projects/${next.slug}`} className={styles.next}>
+        <div className={`${styles.wrap} ${styles.nextInner}`}>
+          <div>
+            <span className={styles.nextLabel}>Next project · {next.number}</span>
+            <span className={styles.nextTitle}>{next.title}</span>
+          </div>
+          <span className={styles.nextArrow} aria-hidden="true">
+            →
+          </span>
+        </div>
+      </Link>
     </Layout>
   );
 };
 
-export const getStaticPaths: GetStaticPaths = () => {
-  const paths = projects.map((project) => ({
-    params: { slug: project.slug },
-  }));
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: projects.map((project) => ({ params: { slug: project.slug } })),
+  fallback: false,
+});
 
-  return {
-    paths,
-    fallback: false,
-  };
-};
-
-export const getStaticProps: GetStaticProps = ({ params }) => {
-  const project = projects.find((p) => p.slug === params?.slug);
-
-  if (!project) {
-    return {
-      notFound: true,
-    };
+export const getStaticProps: GetStaticProps<ProjectDetailProps> = ({ params }) => {
+  const index = projects.findIndex((p) => p.slug === params?.slug);
+  if (index === -1) {
+    return { notFound: true };
   }
+
+  const nextIndex = (index + 1) % projects.length;
 
   return {
     props: {
-      project,
+      project: projects[index],
+      number: projectNumber(index),
+      next: {
+        slug: projects[nextIndex].slug,
+        title: projects[nextIndex].title,
+        number: projectNumber(nextIndex),
+      },
     },
     revalidate: 3600,
   };

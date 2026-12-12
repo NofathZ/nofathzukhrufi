@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal portfolio site for Nofath Zukhrufi Haideal. Next.js 16 (**Pages Router**), React 19, TypeScript 6, react-bootstrap + Bootstrap 5, SCSS modules. Package manager: **pnpm** (version pinned in `package.json` `packageManager`), Node from `.nvmrc`.
+Personal portfolio site for Nofath Zukhrufi Haideal. Next.js 16 (**Pages Router**), React 19, TypeScript 6, SCSS modules (fonts via `next/font`). Package manager: **pnpm** (version pinned in `package.json` `packageManager`), Node from `.nvmrc`.
 
 @AGENTS.md
 
@@ -8,13 +8,13 @@ Personal portfolio site for Nofath Zukhrufi Haideal. Next.js 16 (**Pages Router*
 
 - `pages/` — routes. `pages/projects/[slug].tsx` renders one page per entry in `data/projects.ts`.
 - `components/` — shared UI (`Navbar`, `Footer`, `Layout`).
-- `data/` — site content (projects and their case-study text). New content goes here, not typed into a page. A project's details live only in `data/projects.ts`; pages read them from there.
+- `data/` — site content. New content goes here, not typed into a page. Projects and their case-study text live only in `data/projects.ts` (array order sets the 01, 02, 03 numbering and the "next project" link; `featured` projects come first and get a large card). Name, intro, experience, focus areas and links live in `data/profile.ts`. To add a project, add one entry to `data/projects.ts`; the home page and `/projects/<slug>` pick it up. Screenshots go in `public/projects/` and are set with the `image` field.
 - `styles/` — SCSS modules and globals.
 - The Next.js docs for this version are in `node_modules/next/dist/docs/` (`02-pages/` for the Pages Router). Read the relevant page before writing Next.js code.
 
 ## Conventions
 
-- Styling is SCSS modules plus react-bootstrap / Bootstrap utilities. Don't add another UI or CSS library without asking.
+- Styling is SCSS modules. Colours, spacing and fonts are CSS variables in `styles/globals.scss`; use them instead of hard-coded values. The pages no longer use Bootstrap. Don't add a UI or CSS library without asking.
 - Prefer `Edit` over `Write` when modifying existing files.
 - Don't add backwards-compat shims, "removed" comments, or speculative abstractions.
 - Don't write feature flags for one-shot changes.
