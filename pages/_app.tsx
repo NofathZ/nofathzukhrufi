@@ -12,6 +12,9 @@ function MyApp({ Component, pageProps }: AppProps) {
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </Head>
       {/* The font variables are defined on this wrapper, so the page content has to sit inside it. */}
       <div className={`shell ${body.variable} ${display.variable} ${mono.variable}`}>
