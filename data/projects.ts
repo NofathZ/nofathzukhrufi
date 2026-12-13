@@ -110,6 +110,35 @@ export const projects: Project[] = [
     impact:
       "A calm place to find a relevant passage without being preached to, designed to leave the reader steadier and more hopeful, and a foundation that can take new books, topics and languages without a rewrite.",
   },
+  {
+    slug: "nofy",
+    title: "Nofy",
+    type: "Desktop (macOS)",
+    summary:
+      "A Dynamic Island-style pill for Macs without a notch: Now Playing, a file shelf and clipboard history at the top of the screen.",
+    featured: true,
+    link: "https://nofy.nofathzukhrufi.xyz",
+    overview:
+      "Nofy is a native macOS menu bar app for Macs without a notch: Mac mini, Mac Studio, iMac and external displays. A small black pill sits at the top center of the screen and grows when you hover over it or when something happens. It runs entirely on your Mac, makes no network calls and collects nothing.",
+    problem:
+      "Notched MacBooks got a useful strip of screen at the top for what is playing and quick actions. Desktop Macs and external displays have nothing like it, so music controls, recent copies and files in transit are scattered across other windows and apps.",
+    role:
+      "Developer - Designed and built the whole product: the interface, the Swift code, tests, CI, the release process and the landing page.",
+    technologies: [
+      "Swift 6",
+      "SwiftUI",
+      "AppKit",
+      "Swift Package Manager",
+      "Swift Testing",
+      "AppleScript",
+    ],
+    solution:
+      "The island is a floating panel that never takes keyboard focus and hides in full-screen apps. Its top corners flare into the menu bar like a real notch. The expanded panel has a Home page with two widgets and pages for Now Playing (Music and the Spotify desktop app), a Shelf of named trays where you drop files and drag them out again, and Clipboard history that skips passwords and other secret items. Logic lives in a separate library with no UI imports, so it can be tested on its own.",
+    result:
+      "Released as version 0.2.1 with a settings window, open at login, Reduce Motion support and an app icon. A pipeline runs lint, build, tests and packaging on macOS, plus a secret scan. A landing page with an interactive demo is deployed on Vercel.",
+    impact:
+      "Gives desktop Macs the notch-style island they were missing, with a privacy-first design: no accounts, no network and no tracking.",
+  },
 ];
 
 export function shortRole(project: Project): string {
