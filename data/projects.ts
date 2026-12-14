@@ -87,7 +87,7 @@ export const projects: Project[] = [
     summary:
       "A contextual reading library in Indonesian: find passages and reflections from books based on what you are going through.",
     featured: true,
-    link: "https://secangkir-kata.vercel.app",
+    link: "https://secangkirkata.nofathzukhrufi.xyz",
     overview:
       "Secangkir Kata is a contextual reading library. Some words find us at the right time: it helps people discover meaningful passages, ideas and reflections from books based on what they are going through, such as heartbreak, grief, career setbacks, loneliness or self-improvement. The site is in Indonesian.",
     problem:
